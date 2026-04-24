@@ -1,0 +1,31 @@
+{
+  "name": "qc-rule-drift-miner-cli",
+  "version": "1.0.0",
+  "description": "TypeScript CLI for qc-rule-drift-miner - visualize quality control rule drift patterns",
+  "main": "dist/index.js",
+  "type": "commonjs",
+  "scripts": {
+    "build": "tsc",
+    "test": "jest",
+    "clean": "rm -rf dist",
+    "clean:win": "if exist dist rmdir /s /q dist"
+  },
+  "dependencies": {
+    "chalk": "^4.1.2",
+    "cli-highlight": "^2.1.11",
+    "commander": "^11.1.0",
+    "inquirer": "^8.2.7",
+    "js-yaml": "^4.1.0"
+  },
+  "devDependencies": {
+    "@types/inquirer": "^8.2.10",
+    "@types/jest": "^29.5.11",
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^20.10.0",
+    "jest": "^29.7.0",
+    "typescript": "^5.3.2"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}

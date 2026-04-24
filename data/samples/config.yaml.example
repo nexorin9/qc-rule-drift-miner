@@ -1,0 +1,47 @@
+# qc-rule-drift-miner 示例配置文件
+# 本文件用于演示配置格式，可复制到项目根目录重命名为 config.yaml 使用
+# 路径: data/samples/config.yaml.example
+
+# ============ 时间窗口配置 ============
+# 规则修改后多少天内的算关联问题
+window_days: 7
+
+# ============ Apriori 挖掘参数 ============
+# 最小支持度 (0.0 - 1.0)
+min_support: 0.05
+# 最小置信度 (0.0 - 1.0)
+min_confidence: 0.5
+# 最小阈值
+min_threshold: 0.5
+
+# ============ 风险评分权重 ============
+# 修改频率权重
+weight_modify_freq: 0.3
+# 问题关联度权重
+weight_issue_correlation: 0.4
+# 严重度权重
+weight_severity: 0.3
+
+# ============ 输出配置 ============
+# 输出目录
+output_dir: "output"
+# 日志级别: DEBUG, INFO, WARNING, ERROR
+log_level: "INFO"
+# 日志文件路径
+log_file: "logs/qc-drift-miner.log"
+
+# ============ 数据格式配置 ============
+# 日期格式
+date_format: "%Y-%m-%d %H:%M:%S"
+# CSV 编码
+csv_encoding: "utf-8"
+
+# ============ 异常检测配置 ============
+# Z-score 阈值
+outlier_z_threshold: 2.5
+# IQR 倍数
+outlier_iqr_multiplier: 1.5
+
+# ============ 语言配置 ============
+# 输出语言: zh (中文), en (英文)
+lang: "zh"

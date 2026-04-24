@@ -1,0 +1,86 @@
+[build-system]
+requires = ["setuptools>=45", "wheel", "setuptools-scm[toml]>=6.2"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qc-rule-drift-miner"
+version = "0.1.0"
+description = "质控规则漂移挖掘机 - 分析质控系统审计日志，挖掘规则漂移反模式"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [
+    {name = "ChaosForge"}
+]
+keywords = [
+    "healthcare",
+    "quality-control",
+    "audit-log",
+    "drift-detection",
+    "apriori",
+    "hospital",
+    "medical",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Healthcare Industry",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Medical Science Apps.",
+]
+
+dependencies = [
+    "pandas>=1.3.0",
+    "numpy>=1.21.0",
+    "mlxtend>=0.19.0",
+    "openpyxl>=3.0.0",
+    "click>=8.0.0",
+    "tqdm>=4.62.0",
+    "rich>=10.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=3.0.0",
+    "ruff>=0.1.0",
+    "mypy>=0.990",
+]
+stats = [
+    "statsmodels>=0.13.0",
+]
+yaml = [
+    "pyyaml>=6.0",
+]
+
+[project.scripts]
+qc-drift-analyze = "qc_rule_drift.main:main"
+
+[tool.setuptools]
+packages = ["qc_rule_drift"]
+package-dir = {"" = "src/python"}
+
+[tool.setuptools.package-data]
+qc_rule_drift = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_functions = ["test_*"]
+addopts = "-v --tb=short"
+
+[tool.ruff]
+line-length = 120
+target-version = "py39"
+select = ["E", "F", "W", "I", "N", "UP", "B", "C4"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.9"
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true
